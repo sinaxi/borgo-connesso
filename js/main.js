@@ -1537,8 +1537,13 @@ function initCastStage() {
       card.addEventListener("mouseenter", () => {
         stop();
         activate(i);
+        /* Accent subito al passaggio mouse (anche se già attiva) */
+        root.style.setProperty("--cast-accent", card.dataset.accent || "#ff6f66");
       });
-      card.addEventListener("mouseleave", play);
+      card.addEventListener("mouseleave", () => {
+        /* Torna all’attiva corrente quando esci dalla fila */
+        play();
+      });
     }
     card.addEventListener("click", () => {
       stop();
