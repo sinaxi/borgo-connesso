@@ -4074,15 +4074,17 @@ html.forest-done .forest-green {
 .room.room--cast-stage {
   --cast-accent: #ff6f66;
   --cast-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --cast-pad: clamp(18px, 3.2vw, 48px);
-  --cast-gap: 12px;
-  --cast-radius: 24px;
+  --cast-pad: clamp(10px, 1.4vw, 18px);
+  --cast-gap: 10px;
+  --cast-radius: 18px;
+  /* Sopra sky/meadow dock: niente fascia verde intorno alle card */
   position: relative;
-  z-index: 1;
-  width: 100%;
-  height: 100svh;
+  z-index: 26;
+  /* Full-bleed: esce dal padding .frame (12px) e dal gap .stage */
+  width: calc(100% + 24px);
   max-width: none;
-  margin: 0;
+  height: 100svh;
+  margin: -12px -12px 0;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -4100,7 +4102,8 @@ html.forest-done .forest-green {
   gap: var(--cast-gap);
   height: auto;
   margin: 0;
-  padding: clamp(52px, 7vh, 78px) var(--cast-pad) clamp(52px, 7vh, 72px);
+  /* Card quasi a filo viewport, come MoonArt */
+  padding: clamp(14px, 2.2vh, 22px) var(--cast-pad) clamp(36px, 5vh, 48px);
 }
 
 .cast-stage__card {
@@ -4259,16 +4262,18 @@ html.forest-done .forest-green {
 
 @media (max-width: 820px) {
   .room.room--cast-stage {
+    width: calc(100% + 24px);
+    margin: -12px -12px 0;
     height: auto;
     min-height: 100svh;
-    padding: 0 0 30px;
+    padding: 0 0 24px;
   }
 
   .cast-stage__gallery {
     position: relative;
     inset: auto;
     height: auto;
-    padding: clamp(28px, 5vh, 48px) 16px 8px;
+    padding: clamp(16px, 3vh, 28px) 12px 8px;
     gap: 10px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
