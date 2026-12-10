@@ -4084,12 +4084,14 @@ html.forest-done .forest-green {
   width: calc(100% + 24px);
   max-width: none;
   height: 100svh;
-  margin: -12px -12px 0;
+  /* -24px sotto: chiude il gap .stage così non si vede lo stacco di colore */
+  margin: -12px -12px -24px;
   padding: 0;
   border: 0;
   border-radius: 0;
   overflow: hidden;
-  background: var(--paper);
+  /* Stesso grigio di .room--cast / --sky, non --paper */
+  background: #f3f3f3;
   color: #111;
 }
 
