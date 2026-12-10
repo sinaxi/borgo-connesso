@@ -1465,3 +1465,192 @@ function initFloatDockReveal() {
 }
 
 initFloatDockReveal();
+
+/* --------------------------------------------------------------------------
+   Cast stage — gallery a espansione (pattern MoonArt) su #team-gallery
+   -------------------------------------------------------------------------- */
+function initCastStage() {
+  const root = document.querySelector("[data-cast-stage]");
+  if (!root) return;
+
+  const cards = [...root.querySelectorAll(".cast-stage__card")];
+  const dotsWrap = root.querySelector("[data-cast-dots]");
+  const elNo = root.querySelector("[data-cast-no]");
+  const elTitle = root.querySelector("[data-cast-title]");
+  const elBlurb = root.querySelector("[data-cast-blurb]");
+  const elWho = root.querySelector("[data-cast-who]");
+  const cta = root.querySelector("[data-cast-cta]");
+  if (!cards.length || !dotsWrap) return;
+
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const HOLD = 4200;
+  const fine = window.matchMedia("(pointer: fine)").matches;
+  const desktop = window.matchMedia("(min-width: 821px)").matches;
+  let active = 0;
+  let timer = null;
+  let inView = false;
+
+  const dots = cards.map((card, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cast-stage__dot" + (i === 0 ? " is-on" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-label", `Mostra ${card.dataset.who}: ${card.dataset.title}`);
+    btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    btn.addEventListener("click", () => {
+      stop();
+      activate(i, true);
+      play();
+    });
+    dotsWrap.appendChild(btn);
+    return btn;
+  });
+
+  const splitWords = (node) => {
+    const text = node.textContent;
+    node.textContent = "";
+    const words = [];
+    text.split(" ").forEach((w, i, arr) => {
+      const wm = document.createElement("span");
+      wm.className = "wm";
+      wm.style.display = "inline-block";
+      wm.style.overflow = "hidden";
+      wm.style.verticalAlign = "top";
+      const ww = document.createElement("span");
+      ww.className = "ww";
+      ww.style.display = "inline-block";
+      ww.textContent = w;
+      wm.appendChild(ww);
+      node.appendChild(wm);
+      if (i < arr.length - 1) node.appendChild(document.createTextNode(" "));
+      words.push(ww);
+    });
+    return words;
+  };
+
+  const animateScene = () => {
+    if (reducedMotion) return;
+    if (elNo?.parentElement) {
+      elNo.parentElement.animate(
+        [
+          { opacity: 0, transform: "translateY(8px) scale(0.94)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 420, easing: EASE, fill: "both" }
+      );
+    }
+    if (elTitle) {
+      splitWords(elTitle).forEach((w, i) =>
+        w.animate(
+          [{ transform: "translateY(115%)" }, { transform: "translateY(0)" }],
+          { duration: 620, delay: 80 + i * 90, easing: EASE, fill: "both" }
+        )
+      );
+    }
+    if (elBlurb) {
+      elBlurb.animate(
+        [
+          { opacity: 0, transform: "translateY(12px)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 520, delay: 220, easing: EASE, fill: "both" }
+      );
+    }
+  };
+
+  const activate = (index, animate) => {
+    active = (index + cards.length) % cards.length;
+    cards.forEach((card, i) => card.classList.toggle("is-active", i === active));
+    dots.forEach((dot, i) => {
+      const on = i === active;
+      dot.classList.toggle("is-on", on);
+      dot.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    const card = cards[active];
+    const accent = card.dataset.accent || "#ff6f66";
+    root.style.setProperty("--cast-accent", accent);
+    if (elNo) elNo.textContent = String(active + 1).padStart(2, "0");
+    if (elTitle) elTitle.textContent = card.dataset.title || "";
+    if (elBlurb) elBlurb.textContent = card.dataset.blurb || "";
+    if (elWho) elWho.textContent = card.dataset.who || "";
+    if (cta && card.dataset.percorso) {
+      cta.href = `#percorsi`;
+      cta.dataset.percorso = card.dataset.percorso;
+    }
+    if (animate) animateScene();
+
+    if (!desktop) {
+      card.scrollIntoView({ inline: "center", block: "nearest", behavior: reducedMotion ? "auto" : "smooth" });
+    }
+  };
+
+  const next = () => activate(active + 1, true);
+  const stop = () => {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
+  const play = () => {
+    if (reducedMotion || !desktop || !inView) return;
+    stop();
+    timer = setInterval(next, HOLD);
+  };
+
+  cards.forEach((card, i) => {
+    if (fine) {
+      card.addEventListener("mouseenter", () => {
+        stop();
+        activate(i, true);
+      });
+      card.addEventListener("mouseleave", play);
+    }
+    card.addEventListener("click", () => {
+      stop();
+      activate(i, true);
+      play();
+    });
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        stop();
+        activate(i, true);
+        play();
+      }
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        stop();
+        activate(active + 1, true);
+        cards[active].focus();
+        play();
+      }
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        stop();
+        activate(active - 1, true);
+        cards[active].focus();
+        play();
+      }
+    });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else play();
+  });
+
+  new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        inView = entry.isIntersecting;
+        if (entry.isIntersecting) play();
+        else stop();
+      });
+    },
+    { threshold: 0.28 }
+  ).observe(root);
+
+  activate(0, false);
+}
+
+initCastStage();

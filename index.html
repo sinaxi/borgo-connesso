@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main-color.css?v=1">
-  <link rel="stylesheet" href="css/styles.css?v=347">
+  <link rel="stylesheet" href="css/styles.css?v=348">
   <link rel="stylesheet" href="css/timeline.css?v=7">
 </head>
 <body id="top">
@@ -374,6 +374,111 @@
               <p>Qui il relax può avere più forme. Per qualcuno è la fatica buona di una giornata all’aperto, per altri è un percorso di benessere costruito su di sé, tra mindfulness, cura del corpo e momenti di silenzio. Che tu arrivi con il tuo team, da solo con il portatile o con tutta la famiglia, qui trovi il tempo per rallentare e tornare a casa con la testa libera. Una pausa che rigenera chi lavora e chi gli sta accanto.</p>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- Gallery espandibile (stile MoonArt): stessa copy/immagini del cast, prima del blocco griglia -->
+      <section class="room room--cast-stage" id="team-gallery" aria-labelledby="team-gallery-title" data-cast-stage>
+        <div class="cast-stage">
+          <header class="cast-stage__intro">
+            <h2 id="team-gallery-title">Tutto quello di cui<br>il tuo gruppo ha bisogno</h2>
+            <p>Borgo Connesso compone soggiorni per aziende, startup, imprenditori, famiglie, freelance e chi arriva da fuori Italia. Programmi già chiusi a Pisogne, sul Lago d’Iseo, flessibili sulle date, con un impatto concreto sul territorio.</p>
+          </header>
+
+          <div class="cast-stage__scene" aria-live="polite">
+            <span class="cast-stage__no"><b data-cast-no>01</b><i>/ 04</i></span>
+            <h3 class="cast-stage__title" data-cast-title>Valorizza il team</h3>
+            <p class="cast-stage__blurb" data-cast-blurb>Due giorni fuori dalla sala riunioni: un obiettivo sul lago, una cena a tavolo unico, il tempo per parlarsi davvero.</p>
+            <p class="cast-stage__who" data-cast-who>Aziende</p>
+          </div>
+
+          <div class="cast-stage__gallery" role="list" aria-label="Percorsi per tipo di gruppo">
+            <article
+              class="cast-stage__card is-active"
+              role="listitem"
+              tabindex="0"
+              data-accent="#ff6f66"
+              data-who="Aziende"
+              data-title="Valorizza il team"
+              data-blurb="Due giorni fuori dalla sala riunioni: un obiettivo sul lago, una cena a tavolo unico, il tempo per parlarsi davvero."
+              data-percorso="squadra"
+            >
+              <img class="cast-stage__img" src="assets/ricordi-unaltra-vita.jpg?v=3" width="1800" height="1350" alt="" loading="lazy" decoding="async">
+              <span class="cast-stage__veil" aria-hidden="true"></span>
+              <span class="cast-stage__ring" aria-hidden="true"></span>
+              <span class="cast-stage__idx" aria-hidden="true">01</span>
+              <figcaption class="cast-stage__cap">
+                <span class="cast-stage__cap-t">Valorizza il team</span>
+                <span class="cast-stage__cap-b">Aziende</span>
+              </figcaption>
+            </article>
+
+            <article
+              class="cast-stage__card"
+              role="listitem"
+              tabindex="0"
+              data-accent="#5f858c"
+              data-who="Startup"
+              data-title="Restare operativi, uscire lo stesso"
+              data-blurb="Mattine in hub, pomeriggi sul territorio. Il team piccolo continua a lavorare senza perdere il fuori."
+              data-percorso="hub"
+            >
+              <img class="cast-stage__img" src="assets/lavoro-borgo.jpg?v=2" width="1800" height="1350" alt="" loading="lazy" decoding="async">
+              <span class="cast-stage__veil" aria-hidden="true"></span>
+              <span class="cast-stage__ring" aria-hidden="true"></span>
+              <span class="cast-stage__idx" aria-hidden="true">02</span>
+              <figcaption class="cast-stage__cap">
+                <span class="cast-stage__cap-t">Restare operativi, uscire lo stesso</span>
+                <span class="cast-stage__cap-b">Startup</span>
+              </figcaption>
+            </article>
+
+            <article
+              class="cast-stage__card"
+              role="listitem"
+              tabindex="0"
+              data-accent="#8fb9b0"
+              data-who="Imprenditori"
+              data-title="Rallenta senza staccarti"
+              data-blurb="Respiro e focus: alba sul lago, hub se serve, una decisione da riportare al lavoro."
+              data-percorso="respiro"
+            >
+              <img class="cast-stage__img" src="assets/alba-borgo.jpg?v=2" width="1800" height="1350" alt="" loading="lazy" decoding="async">
+              <span class="cast-stage__veil" aria-hidden="true"></span>
+              <span class="cast-stage__ring" aria-hidden="true"></span>
+              <span class="cast-stage__idx" aria-hidden="true">03</span>
+              <figcaption class="cast-stage__cap">
+                <span class="cast-stage__cap-t">Rallenta senza staccarti</span>
+                <span class="cast-stage__cap-b">Imprenditori</span>
+              </figcaption>
+            </article>
+
+            <article
+              class="cast-stage__card"
+              role="listitem"
+              tabindex="0"
+              data-accent="#c4d4a8"
+              data-who="Famiglie"
+              data-title="Weekend con un programma"
+              data-blurb="I bambini hanno un ritmo, un adulto può lavorare mezza giornata senza trascinare tutti in un bar."
+              data-percorso="famiglia"
+            >
+              <img class="cast-stage__img" src="assets/lago-borgo.jpg?v=2" width="1800" height="1013" alt="" loading="lazy" decoding="async">
+              <span class="cast-stage__veil" aria-hidden="true"></span>
+              <span class="cast-stage__ring" aria-hidden="true"></span>
+              <span class="cast-stage__idx" aria-hidden="true">04</span>
+              <figcaption class="cast-stage__cap">
+                <span class="cast-stage__cap-t">Weekend con un programma</span>
+                <span class="cast-stage__cap-b">Famiglie</span>
+              </figcaption>
+            </article>
+          </div>
+
+          <div class="cast-stage__dots" role="tablist" aria-label="Scegli un percorso" data-cast-dots></div>
+
+          <p class="cast-stage__cta-wrap">
+            <a class="cast-stage__cta" href="#percorsi" data-cast-cta>Scopri i pacchetti</a>
+          </p>
         </div>
       </section>
 
@@ -1479,7 +1584,7 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=90"></script>
+  <script src="js/main.js?v=91"></script>
   <script src="js/timeline.js?v=7"></script>
 </body>
 </html>
