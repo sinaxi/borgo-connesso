@@ -4220,6 +4220,7 @@ html.forest-done .forest-green {
   font-weight: 700;
   font-size: clamp(1.3rem, 0.9rem + 1.5vw, 2.3rem);
   line-height: 1;
+  color: #fff;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 
